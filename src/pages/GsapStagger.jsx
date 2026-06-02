@@ -1,5 +1,30 @@
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap';
+
 const GsapStagger = () => {
   // TODO: Implement the gsap.stagger() method
+
+  useGSAP(() => {
+
+    gsap.to('.stagger-box', {
+
+      y: 150,
+      rotation: 360,
+      repeat: -1, 
+      yoyo: true, 
+      borderRadius: '100%', 
+      // stagger: 0.5,
+      stagger: {
+        amount: 1,
+        grid: [2, 1],
+        ease: 'circ.inOut',
+        axis: 'y',
+        from: 'center',
+      }
+
+    })
+
+  });
 
   return (
     <main>
